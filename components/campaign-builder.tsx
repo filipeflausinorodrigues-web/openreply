@@ -871,7 +871,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
                   maxLength={20}
                 />
                 <p className="text-xs text-muted">
-                  {t("We send the link only after they tap the button and Instagram confirms the follow. If it can't be verified, we send it anyway.")}
+                  {t("We send the link only after they tap the button and Instagram confirms the follow. If it can't be confirmed, we check again and ask them to follow.")}
                 </p>
               </div>
             )}

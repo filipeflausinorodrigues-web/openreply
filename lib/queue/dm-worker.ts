@@ -1145,9 +1145,11 @@ async function processPostback(job: Job<ProcessPostbackJob>): Promise<void> {
   // Follow-gate: before revealing the link, verify the user follows. On a
   // `followcheck:` tap a non-follower gets the prompt again (no quota spent);
   // on a read fallback a non-follower is silently skipped — the gate must not
-  // be bypassable by just reading the DM and waiting. On a tap, following or
-  // unverifiable (null) falls through and delivers the link — fail-open so a
-  // real follower is never trapped.
+  // be bypassable by just reading the DM and waiting. Only a confirmed follow
+  // (true) delivers the link. On Meta an unverifiable status (null: a failed
+  // or refused lookup) is treated like "not following": the tap goes through
+  // the same delayed re-checks and then the prompt, so a transient lookup
+  // failure retries itself instead of handing the link out unverified.
   if ((isFollowCheck || fallback) && automation.requireFollow) {
     const follows = await getUserFollowStatus({
       context: accessToken,
@@ -1158,7 +1160,11 @@ async function processPostback(job: Job<ProcessPostbackJob>): Promise<void> {
     // "User consent is required", i.e. null), so failing open here handed the
     // link to anyone who read the opening DM and waited, follower or not.
     if (fallback && follows !== true) return;
-    if (follows === false) {
+    // Zernio keeps its own semantics (null there means consent is still
+    // pending); on Meta only a confirmed follow passes.
+    const notConfirmed =
+      accessToken.provider === "ZERNIO" ? follows === false : follows !== true;
+    if (notConfirmed) {
       if (fallback) return;
 
       // A tap on an opening-DM button is not a claim to follow — most people
@@ -1223,6 +1229,7 @@ async function processPostback(job: Job<ProcessPostbackJob>): Promise<void> {
                 automationName: automation.name,
                 userId,
                 commenterName,
+                followStatus: follows === null ? "unverified" : "not_following",
               },
             },
           })

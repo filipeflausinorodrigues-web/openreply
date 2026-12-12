@@ -970,7 +970,15 @@ export async function subscribeInstagramAccountToWebhooks(
         Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify({
-        subscribed_fields: ["comments", "messages"],
+        // Button taps (messaging_postbacks) and reads (messaging_seen) are
+        // separate fields. Without them Meta never reports a tap on the
+        // opening DM or follow prompt, so the flow stops after the first DM.
+        subscribed_fields: [
+          "comments",
+          "messages",
+          "messaging_postbacks",
+          "messaging_seen",
+        ],
       }),
     }
   );

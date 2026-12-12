@@ -377,7 +377,7 @@
   "Views, reach, saved and shares need the insights permission.": "Las visualizaciones, el alcance, los guardados y los compartidos requieren el permiso de estadísticas.",
   "Waiting": "En espera",
   "Waiting for next reel": "Esperando al próximo reel",
-  "We send the link only after they tap the button and Instagram confirms the follow. If it can't be verified, we send it anyway.": "Solo enviamos el enlace después de que pulse el botón e Instagram confirme que te sigue. Si no se puede comprobar, lo enviamos igualmente.",
+  "We send the link only after they tap the button and Instagram confirms the follow. If it can't be confirmed, we check again and ask them to follow.": "Solo enviamos el enlace después de que pulse el botón e Instagram confirme que te sigue. Si no se puede confirmar, lo comprobamos de nuevo y le pedimos que te siga.",
   "We sent you a secure sign-in link. Open it on this device to continue.": "Te hemos enviado un enlace de acceso seguro. Ábrelo en este dispositivo para continuar.",
   "Webhook Failures": "Fallos de webhook",
   "Webhook configured. Choose an Instagram account for OpenReply:": "Webhook configurado. Elige una cuenta de Instagram para OpenReply:",

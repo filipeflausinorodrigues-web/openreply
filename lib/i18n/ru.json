@@ -377,7 +377,7 @@
   "Views, reach, saved and shares need the insights permission.": "Для просмотров, охвата, сохранений и репостов нужно разрешение на статистику.",
   "Waiting": "Ожидает",
   "Waiting for next reel": "Ждёт следующий Reels",
-  "We send the link only after they tap the button and Instagram confirms the follow. If it can't be verified, we send it anyway.": "Ссылка отправляется только после нажатия кнопки, когда Instagram подтвердит подписку. Если проверить не получится, ссылка всё равно уйдёт.",
+  "We send the link only after they tap the button and Instagram confirms the follow. If it can't be confirmed, we check again and ask them to follow.": "Ссылка отправляется только после нажатия кнопки, когда Instagram подтвердит подписку. Если подтвердить не получится, мы проверим ещё раз и попросим подписаться.",
   "We sent you a secure sign-in link. Open it on this device to continue.": "Мы отправили вам защищённую ссылку для входа. Откройте её на этом устройстве.",
   "Webhook Failures": "Ошибки вебхуков",
   "Webhook configured. Choose an Instagram account for OpenReply:": "Вебхук настроен. Выберите аккаунт Instagram для OpenReply:",

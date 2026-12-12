@@ -379,7 +379,7 @@
   "Views, reach, saved and shares need the insights permission.": "觀看、觸及、收藏與分享數需要洞察報告權限。",
   "Waiting": "等待中",
   "Waiting for next reel": "等待下一則 Reels",
-  "We send the link only after they tap the button and Instagram confirms the follow. If it can't be verified, we send it anyway.": "對方點擊按鈕且 Instagram 確認已追蹤後，才傳送連結。若無法驗證追蹤狀態，仍會傳送連結。",
+  "We send the link only after they tap the button and Instagram confirms the follow. If it can't be confirmed, we check again and ask them to follow.": "對方點擊按鈕且 Instagram 確認已追蹤後，才傳送連結。若無法確認追蹤狀態，會再次檢查並請對方追蹤。",
   "We sent you a secure sign-in link. Open it on this device to continue.": "安全登入連結已寄到你的信箱，請在這台裝置上開啟。若未看到郵件，請檢查垃圾郵件資料夾。",
   "Webhook Failures": "Webhook 接收錯誤",
   "Webhook configured. Choose an Instagram account for OpenReply:": "Webhook 已設定，請選擇要在 OpenReply 使用的 Instagram 帳號：",
