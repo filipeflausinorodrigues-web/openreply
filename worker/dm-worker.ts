@@ -2,6 +2,7 @@ import { createDMWorker } from "@/lib/queue/dm-worker";
 import { recordWorkerHeartbeat } from "@/lib/ops/worker-health";
 import { reconcileComments } from "@/lib/polling/comment-reconciler";
 import { attachPendingNextReels } from "@/lib/automation/attach-next-reel";
+import { attachCampaignsByCaption } from "@/lib/automation/attach-by-caption";
 import os from "node:os";
 
 const worker = createDMWorker();
@@ -32,6 +33,16 @@ void heartbeat();
 const heartbeatTimer = setInterval(() => void heartbeat(), HEARTBEAT_INTERVAL_MS);
 
 async function poll() {
+  // Its own try: a failure here must not skip the comment sweep below.
+  try {
+    const byCaption = await attachCampaignsByCaption();
+    if (byCaption.bound > 0 || byCaption.failedAccounts > 0) {
+      console.log("[DM Worker] Caption attachment:", byCaption);
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    console.error("[DM Worker] Caption attachment failed:", message);
+  }
   try {
     const attached = await attachPendingNextReels();
     if (attached.bound > 0 || attached.failedAccounts > 0) {
